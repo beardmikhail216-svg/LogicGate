@@ -17,13 +17,14 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      * GateType.
      */
     enum GateType {
-        AND, OR, NOT, XOR
+        AND, OR, NOT, XOR, NAND, NOR, XNOR
     }
 
     /**
      * Reports the first input signal of {@code this}.
      *
      * @return the first signal of {@code this}
+     * @ensures this.signalA = signalA
      */
     Signal signalA();
 
@@ -31,6 +32,7 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      * Reports the second input signal of {@code this}.
      *
      * @return the second signal of {@code this}
+     * @ensures this.signalB = signalB
      */
     Signal signalB();
 
@@ -38,6 +40,7 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      * Reports the gate type of {@code this}.
      *
      * @return the gate type of {@code this}
+     * @ensures this.gateType = gateType
      */
     GateType gateType();
 
@@ -46,8 +49,9 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      *
      * @param signalA
      *            the signal to set a value to
-     * @requires signal != null
+     * @requires signalA != null
      * @updates this
+     * @ensures this.signalA = signalA
      */
     void setInput(Signal signalA);
 
@@ -61,6 +65,7 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      *            the second signal to set a value to
      * @requires signalA != null && signalB != null
      * @updates this
+     * @ensures this.signalA = signalA and this.signalB = signalB
      */
     void setInput(Signal signalA, Signal signalB);
 
@@ -72,6 +77,7 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      *            The gate type to set for {@code this}
      * @requires type != null
      * @updates this
+     * @ensures this.gateType = type
      */
     void setGateType(GateType type);
 }
