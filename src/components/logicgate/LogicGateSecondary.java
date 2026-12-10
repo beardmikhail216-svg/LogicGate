@@ -41,6 +41,26 @@ public abstract class LogicGateSecondary implements LogicGate {
                 }
                 break;
             }
+            case NAND: {
+                if (!(this.signalA() == Signal.HIGH
+                        && this.signalB() == Signal.HIGH)) {
+                    out = Signal.HIGH;
+                }
+                break;
+            }
+            case NOR: {
+                if (this.signalA() == Signal.LOW
+                        && this.signalB() == Signal.LOW) {
+                    out = Signal.HIGH;
+                }
+                break;
+            }
+            case XNOR: {
+                if (this.signalA() == this.signalB()) {
+                    out = Signal.HIGH;
+                }
+                break;
+            }
             default: {
                 //this shouldnt happen
                 break;
@@ -57,11 +77,8 @@ public abstract class LogicGateSecondary implements LogicGate {
      */
     @Override
     public void changeInputA(Signal signalA) {
-        if (signalA == Signal.HIGH) {
-            this.setInput(signalA, Signal.LOW);
-        } else {
-            this.setInput(signalA, Signal.HIGH);
-        }
+        assert signalA != null : "Violation of signalA is not null";
+        this.setInput(signalA, this.signalB());
     }
 
     /**
@@ -72,11 +89,8 @@ public abstract class LogicGateSecondary implements LogicGate {
      */
     @Override
     public void changeInputB(Signal signalB) {
-        if (signalB == Signal.HIGH) {
-            this.setInput(signalB, Signal.LOW);
-        } else {
-            this.setInput(signalB, Signal.HIGH);
-        }
+        assert signalB != null : "Violation of signalB is not null";
+        this.setInput(this.signalA(), signalB);
     }
 
     /**

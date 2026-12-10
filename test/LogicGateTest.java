@@ -277,7 +277,7 @@ public abstract class LogicGateTest {
         /*
          * Assert that the values of variables match expectations
          */
-        assertEquals(Signal.HIGH, lTest.output());
+        assertEquals(Signal.LOW, lTest.output());
     }
 
     @Test
