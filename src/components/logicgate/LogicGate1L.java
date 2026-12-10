@@ -4,8 +4,14 @@ package components.logicgate;
  * {@code LogicGate1L} implemenations of primary methods.
  *
  * @correspondence <pre>
+ * this.gateType = gateType and
+ * this.signalA = signalA and
+ * this.signalB = signalB
  * </pre>
  * @convention <pre>
+ * gateType != null and
+ * signalA != null and
+ * signalB != null
  * </pre>
  *
  * @author Mikhail Beard
@@ -16,8 +22,18 @@ public class LogicGate1L extends LogicGateSecondary {
     /*
      * Private members --------------------------------------------------------
      */
+
+    /**
+     * the gateType of {@code this}.
+     */
     private GateType gateType;
+    /**
+     * the first signal of {@code this}.
+     */
     private Signal signalA;
+    /**
+     * the second signal of {@code this}.
+     */
     private Signal signalB;
 
     /**
@@ -44,7 +60,6 @@ public class LogicGate1L extends LogicGateSecondary {
      * Standard methods -------------------------------------------------------
      */
 
-    @SuppressWarnings("unchecked")
     @Override
     public final LogicGate newInstance() {
         try {
