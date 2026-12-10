@@ -29,7 +29,27 @@ public abstract class LogicGateTest {
     protected abstract LogicGate constructorRef();
 
     /**
-     * Test for AND
+     * Creates and returns a {@code LogicGate} of the implementation under test
+     * type with the given entries.
+     *
+     * @param args
+     *            the parameters for the Logic Gate
+     * @return the constructed set
+     * @requires [every entry in args is unique]
+     * @ensures createFromArgsTest = [entries in args]
+     */
+    private LogicGate createFromArgsTest(GateType gateType, Signal... args) {
+        LogicGate lg = this.constructorTest();
+        lg.setGateType(gateType);
+        // lg.setInput(SignalA, SignalA);
+        for (Signal s : args) {
+            lg.setInput(s);
+        }
+        return lg;
+    }
+
+    /**
+     * Test for AND.
      */
     @Test
     public void testAndBothSignalsHigh() {
@@ -112,7 +132,7 @@ public abstract class LogicGateTest {
     }
 
     /**
-     * Test for OR
+     * Test for OR.
      */
     @Test
     public void testORBothSignalsHigh() {
@@ -195,7 +215,7 @@ public abstract class LogicGateTest {
     }
 
     /**
-     * Test for NOT
+     * Test for NOT.
      */
     @Test
     public void testNotSignalHigh() {
@@ -238,7 +258,7 @@ public abstract class LogicGateTest {
     }
 
     /**
-     * Test for XOR
+     * Test for XOR.
      */
     @Test
     public void testXORBothSignalsHigh() {
@@ -301,7 +321,7 @@ public abstract class LogicGateTest {
     }
 
     @Test
-    public void testORSignalBHigh() {
+    public void testXORSignalBHigh() {
         /*
          * Set up variables
          */

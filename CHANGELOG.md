@@ -30,4 +30,6 @@ the following form: YYYY.0M.0D.
 - added JUnit test feature
 - NEED to implement equals for test cases (and hashcode and toString() for discipline?). May also need a createFromArgsTest and createFromArgsRef for testing.
 
-## [2026.11.13]
+## [2026.12.09]
+
+- added relevent documentation, though unable to do some things that were intended for different submission structure.
