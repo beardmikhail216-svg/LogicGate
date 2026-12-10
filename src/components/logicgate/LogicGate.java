@@ -10,7 +10,8 @@ public interface LogicGate extends LogicGateKernel {
      * type.
      *
      * @return the value
-     * @ensures output = evaluation of {@code this} gate's inputs and type
+     * @ensures result = the output signal determined by this.gateType,
+     *          this.signalA, and this.signalB
      */
     Signal output();
 
@@ -19,6 +20,9 @@ public interface LogicGate extends LogicGateKernel {
      *
      * @param signalA
      *            the {@code signal} whose value is to be changed
+     * @requires signalA != null
+     * @updates this
+     * @ensures this.signalA = signalA and this.signalB = #this.signalB
      */
     void changeInputA(Signal signalA);
 
@@ -27,6 +31,9 @@ public interface LogicGate extends LogicGateKernel {
      *
      * @param signalB
      *            the {@code signal} whose value is to be changed
+     * @requires signalB != null
+     * @updates this
+     * @ensures this.signalA = #signalA and this.signalB = this.signalB
      */
     void changeInputB(Signal signalB);
 
@@ -34,6 +41,7 @@ public interface LogicGate extends LogicGateKernel {
      * Reports whether the output of {@code this}'s gate is HIGH.
      *
      * @return true iff the output of {@code this}'s gate is HIGH
+     * @ensures result = this.output() == Signal.HIGH
      */
     boolean isOutputHigh();
 
