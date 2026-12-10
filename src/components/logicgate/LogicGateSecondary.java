@@ -78,7 +78,11 @@ public abstract class LogicGateSecondary implements LogicGate {
     @Override
     public void changeInputA(Signal signalA) {
         assert signalA != null : "Violation of signalA is not null";
-        this.setInput(signalA, this.signalB());
+        if (this.gateType() == GateType.NOT) {
+            this.setInput(signalA);
+        } else {
+            this.setInput(signalA, this.signalB());
+        }
     }
 
     /**
@@ -90,6 +94,7 @@ public abstract class LogicGateSecondary implements LogicGate {
     @Override
     public void changeInputB(Signal signalB) {
         assert signalB != null : "Violation of signalB is not null";
+        assert this.gateType() != GateType.NOT;
         this.setInput(this.signalA(), signalB);
     }
 
@@ -103,4 +108,64 @@ public abstract class LogicGateSecondary implements LogicGate {
         return this.output() == Signal.HIGH;
     }
 
+    /**
+     * Returns a string representation of a logic gate.
+     *
+     * @return the string representation
+     */
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder();
+
+        result.append(this.gateType());
+        result.append("(");
+        result.append(this.signalA());
+
+        if (this.gateType() != GateType.NOT) {
+            result.append(", ");
+            result.append(this.signalB());
+        }
+
+        result.append(") = ");
+        result.append(this.output());
+
+        return result.toString();
+    }
+
+    /**
+     * Determines whether another object is equal to a logic gate.
+     *
+     * @param obj
+     *            the object to compare
+     * @return true iff obj is a logic gate with the same gate type and signals
+     */
+    @Override
+    public boolean equals(Object obj) {
+        boolean isEqual = false;
+
+        if (obj instanceof LogicGate) {
+            LogicGate otherGate = (LogicGate) obj;
+
+            isEqual = this.gateType() == otherGate.gateType()
+                    && this.signalA() == otherGate.signalA()
+                    && this.signalB() == otherGate.signalB();
+        }
+
+        return isEqual;
+    }
+
+    /**
+     * Returns the hash code of a logic gate.
+     *
+     * @return the hash code
+     */
+    @Override
+    public int hashCode() {
+        int result = this.gateType().hashCode();
+
+        result = result + this.signalA().hashCode();
+        result = result + this.signalB().hashCode();
+
+        return result;
+    }
 }

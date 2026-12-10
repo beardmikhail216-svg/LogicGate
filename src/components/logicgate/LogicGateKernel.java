@@ -24,7 +24,7 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      * Reports the first input signal of {@code this}.
      *
      * @return the first signal of {@code this}
-     * @ensures this.signalA = signalA
+     * @ensures signalA = this.signalA
      */
     Signal signalA();
 
@@ -32,7 +32,7 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      * Reports the second input signal of {@code this}.
      *
      * @return the second signal of {@code this}
-     * @ensures this.signalB = signalB
+     * @ensures signalB = this.signalB
      */
     Signal signalB();
 
@@ -40,7 +40,7 @@ public interface LogicGateKernel extends Standard<LogicGate> {
      * Reports the gate type of {@code this}.
      *
      * @return the gate type of {@code this}
-     * @ensures this.gateType = gateType
+     * @ensures gateType = this.gateType
      */
     GateType gateType();
 

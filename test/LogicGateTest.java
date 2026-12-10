@@ -1,4 +1,6 @@
-import static org.junit.Assert.assertEquals
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -36,6 +38,8 @@ public abstract class LogicGateTest {
      * Creates and returns a {@code LogicGate} of the implementation under test
      * type with the given entries.
      *
+     * @param gateType
+     *            the gateType to use
      * @param args
      *            the parameters for the Logic Gate
      * @return the constructed set
@@ -150,7 +154,7 @@ public abstract class LogicGateTest {
         lTest.setGateType(GateType.OR);
         LogicGate lRef = this.constructorRef();
         lRef.setGateType(GateType.OR);
-        lRef.setInput(Signal.LOW, Signal.LOW);
+        lRef.setInput(Signal.HIGH, Signal.HIGH);
         /*
          * Call method under test
          */
@@ -192,7 +196,7 @@ public abstract class LogicGateTest {
         lTest.setGateType(GateType.OR);
         LogicGate lRef = this.constructorRef();
         lRef.setGateType(GateType.OR);
-        lRef.setInput(Signal.LOW, Signal.LOW);
+        lRef.setInput(Signal.HIGH, Signal.LOW);
         /*
          * Call method under test
          */
@@ -213,7 +217,7 @@ public abstract class LogicGateTest {
         lTest.setGateType(GateType.OR);
         LogicGate lRef = this.constructorRef();
         lRef.setGateType(GateType.OR);
-        lRef.setInput(Signal.LOW, Signal.LOW);
+        lRef.setInput(Signal.LOW, Signal.HIGH);
         /*
          * Call method under test
          */
@@ -337,7 +341,7 @@ public abstract class LogicGateTest {
     }
 
     @Test
-    public void testNANDSignalBHigh() {
+    public void testXORSignalBHigh() {
         /*
          * Set up variables
          */
@@ -408,9 +412,9 @@ public abstract class LogicGateTest {
          * Set up variables
          */
         LogicGate lTest = this.constructorTest();
-        lTest.setGateType(GateType.XOR);
+        lTest.setGateType(GateType.NAND);
         LogicGate lRef = this.constructorRef();
-        lRef.setGateType(GateType.XOR);
+        lRef.setGateType(GateType.NAND);
         lRef.setInput(Signal.HIGH, Signal.LOW);
         /*
          * Call method under test
@@ -502,11 +506,11 @@ public abstract class LogicGateTest {
         /*
          * Call method under test
          */
-        lTest.setInput(Signal.LOW, Signal.LOW);
+        lTest.setInput(Signal.HIGH, Signal.LOW);
         /*
          * Assert that the values of variables match expectations
          */
-        assertEquals(Signal.HIGH, lTest.output());
+        assertEquals(Signal.LOW, lTest.output());
         assertEquals(lRef.output(), lTest.output());
     }
 
@@ -589,7 +593,7 @@ public abstract class LogicGateTest {
         /*
          * Call method under test
          */
-        lTest.setInput(Signal.LOW, Signal.LOW);
+        lTest.setInput(Signal.HIGH, Signal.LOW);
         /*
          * Assert that the values of variables match expectations
          */
@@ -735,28 +739,6 @@ public abstract class LogicGateTest {
          */
         assertEquals(Signal.LOW, lTest.signalB());
         assertEquals(Signal.HIGH, lTest.signalA());
-        assertEquals(lRef.output(), lTest.output());
-    }
-
-    @Test
-    public void testChangeInputBOnNotGate() {
-        /*
-         * Set up variables
-         */
-        LogicGate lTest = this.constructorTest();
-        lTest.setGateType(GateType.NOT);
-        lTest.setInput(Signal.LOW);
-        LogicGate lRef = this.constructorRef();
-        lRef.setGateType(GateType.NOT);
-        lRef.setInput(Signal.HIGH);
-        /*
-         * Call method under test
-         */
-        lTest.changeInputB(Signal.HIGH);
-        /*
-         * Assert that the values of variables match expectations
-         */
-        assertEquals(Signal.HIGH, lTest.signalB());
         assertEquals(lRef.output(), lTest.output());
     }
 

@@ -31,9 +31,9 @@ public interface LogicGate extends LogicGateKernel {
      *
      * @param signalB
      *            the {@code signal} whose value is to be changed
-     * @requires signalB != null
+     * @requires signalB != null and this.gateType != NOT
      * @updates this
-     * @ensures this.signalA = #signalA and this.signalB = this.signalB
+     * @ensures this.signalA = #signalA and this.signalB = signalB
      */
     void changeInputB(Signal signalB);
 
