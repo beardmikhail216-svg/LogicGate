@@ -33,3 +33,6 @@ the following form: YYYY.0M.0D.
 ## [2026.12.09]
 
 - added relevent documentation, though unable to do some things that were intended for different submission structure.
+- implemented toString, hashCode, and equals
+- expanded JUnit test feature, including the additional gates (NAND, XNOR, and NOR) and secondary methods.
+- revised java doc comments where necessary
